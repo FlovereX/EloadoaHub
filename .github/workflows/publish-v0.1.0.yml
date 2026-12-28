@@ -1,0 +1,44 @@
+name: Publish EloadoaHub v0.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v0.1.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_COMMIT: f0ddaa7e8cc8a0976778c13e88509854a71ce47d
+    steps:
+      - name: Verify and publish the two platform artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/git/blobs/caeeb420b115797d333a42fdd33522c8d65ca67a" --jq .content | base64 --decode > EloadoaHub-Paper-0.1.0.jar
+          gh api "repos/$GH_REPO/git/blobs/110392952045326afe7f5436321bef1e06618602" --jq .content | base64 --decode > EloadoaHub-Velocity-0.1.0.jar
+          cat > SHA256SUMS <<'EOF'
+          6b36166dff3764c7a9ce475d93fcece19cf3b7f929c2f1fa4e56fb8a0a9923bb  EloadoaHub-Paper-0.1.0.jar
+          5cdd80c24a68229a3da359ffe64c308b6d230ed774865e55687629efc9b2f3ca  EloadoaHub-Velocity-0.1.0.jar
+          EOF
+          sha256sum -c SHA256SUMS
+          if gh release view 'v0.1.0' >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite.'
+            exit 1
+          fi
+          cat > RELEASE_NOTES.md <<'EOF'
+          ## EloadoaHub v0.1.0
+          - Hub hotbar with server selector, profile, Foreman, guilds, visibility and cosmetics.
+          - Paper protection and configurable void rescue; only marked plugin items are reconciled.
+          - Velocity companion with live proxy player counts, reachability pings and guarded transfer.
+          - Network-level cosmetic unlocks and persistent player visuals/visibility preferences.
+          - Seven Crowns selector transfers are paused by default. Existing NPCs, world inventories, Core, Guilds and Foreman remain intact.
+
+          Install the Paper jar on Eloadoa only and the Velocity jar on the proxy only. Do not install on Seven Crowns. In the hub, run /ehub setspawn from a safe full block, then test /ehub and the tools as a regular player. See README for configuration and staging checks.
+
+          Verification: 2,111 standalone checks passed; both jars compiled against Paper 1.21.11 and Velocity 4.4.1, targeting Java 21. Live integration testing is still required. Velocity itself runs on Java 25.
+          EOF
+          gh release create 'v0.1.0' EloadoaHub-Paper-0.1.0.jar EloadoaHub-Velocity-0.1.0.jar SHA256SUMS --target "$RELEASE_COMMIT" --title 'EloadoaHub v0.1.0' --notes-file RELEASE_NOTES.md
