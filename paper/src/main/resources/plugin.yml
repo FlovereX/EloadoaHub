@@ -1,0 +1,22 @@
+name: EloadoaHub
+version: 0.1.0
+main: dev.eloadoa.hub.paper.EloadoaHubPaper
+api-version: '1.21.11'
+description: Eloadoa Network hub tools, navigation, protection and cosmetics.
+author: Eloadoa Network
+softdepend: [Multiverse-Core, Multiverse-Inventories, WorldGuard, FancyNpcs, BetterRTP, Essentials, EloadoaCore, EloadoaGuilds, PlaceholderAPI, Skript]
+commands:
+  ehub:
+    description: Hub menu, visibility, cosmetics and setup.
+    aliases: [hubmenu]
+    usage: /ehub [menu|cosmetics|visibility|refresh|setspawn]
+permissions:
+  eloadoa.hub.use:
+    default: true
+    description: Use hub hotbar and menus.
+  eloadoa.hub.admin:
+    default: op
+    description: Set the rescue spawn.
+  eloadoa.hub.bypass:
+    default: false
+    description: Bypass hub protection and hotbar management (creative and spectator also bypass).

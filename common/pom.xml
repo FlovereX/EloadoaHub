@@ -1,0 +1,10 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>dev.eloadoa</groupId><artifactId>eloadoahub-parent</artifactId><version>0.1.0</version></parent>
+  <artifactId>eloadoahub-common</artifactId>
+  <build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
+    <executions><execution><id>hub-tests</id><phase>test</phase><goals><goal>java</goal></goals>
+      <configuration><mainClass>dev.eloadoa.hub.common.HubTests</mainClass><classpathScope>test</classpathScope></configuration>
+    </execution></executions>
+  </plugin></plugins></build>
+</project>

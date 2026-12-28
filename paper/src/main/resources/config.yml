@@ -1,0 +1,22 @@
+# EloadoaHub 0.1.0. Restart Paper after making changes.
+hub-world: hub
+hotbar:
+  enabled: true
+  # Slots 1,2,3,5,8,9 are filled only if empty; ordinary items are NEVER overwritten.
+commands:
+  # Player-executed commands: never elevated permissions or console dispatch.
+  # Match the existing Eloadoa NPC action if it differs.
+  eloadoa: "rtp world world"
+  profile: "eloadoacore:profile"
+  foreman: "project"
+  guilds: "eloadoaguilds:guild"
+seven-crowns:
+  enabled: false
+protection:
+  enabled: true
+  # Below this Y, rescue regular hub players. Stand at a safe hub spot and use /ehub setspawn.
+  void-y: 0
+  # If no explicit location is set, use the hub world's spawn if safe; otherwise allow normal void death.
+  rescue-spawn: {}
+cosmetics:
+  enabled: true

@@ -1,0 +1,9 @@
+{
+  "id": "eloadoahub",
+  "name": "EloadoaHub",
+  "version": "0.1.0",
+  "description": "Trusted hub server status and transfers",
+  "authors": ["Eloadoa Network"],
+  "dependencies": [],
+  "main": "dev.eloadoa.hub.proxy.EloadoaHubProxy"
+}
