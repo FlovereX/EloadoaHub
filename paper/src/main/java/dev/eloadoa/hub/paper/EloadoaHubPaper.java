@@ -44,9 +44,16 @@ public final class EloadoaHubPaper extends JavaPlugin implements Listener,Comman
     private final Map<UUID,Long> statusRequests=new HashMap<>();
     private Response status;
     private long statusAt;
+    private org.bukkit.configuration.file.FileConfiguration settings;
+    private boolean configBroken;
+    /** Checked once at startup, so a broken file can neither be used nor written back. */
+    @Override public org.bukkit.configuration.file.FileConfiguration getConfig(){return settings!=null?settings:super.getConfig();}
     private static long now(){return System.nanoTime()/1_000_000;}
     @Override public void onEnable(){
-        saveDefaultConfig();getConfig().options().copyDefaults(true);
+        SafeConfig.Loaded checked=SafeConfig.load(this);
+        settings=checked.settings();configBroken=!checked.valid();
+        // Switching off would leave the hub unprotected, so keep running on built-in settings.
+        if(configBroken)getLogger().severe("config.yml has a mistake and was left unchanged: "+checked.problem()+". Built-in hub settings are used until you fix the file and restart.");
         try{
             hubWorld=getConfig().getString("hub-world","hub");
             if(hubWorld==null||hubWorld.isBlank())throw new IllegalArgumentException("hub-world must not be empty");
@@ -60,7 +67,6 @@ public final class EloadoaHubPaper extends JavaPlugin implements Listener,Comman
             preferences=new Preferences(getDataFolder().toPath().resolve("preferences.properties"));
         }catch(IOException|RuntimeException e){getLogger().log(Level.SEVERE,"Hub configuration or preferences invalid; leaving existing data intact.",e);getServer().getPluginManager().disablePlugin(this);return;}
         marker=new NamespacedKey(this,"hotbar-tool");
-        saveConfig();
         getServer().getPluginManager().registerEvents(this,this);
         var cmd=Objects.requireNonNull(getCommand("ehub"));cmd.setExecutor(this);cmd.setTabCompleter(this);
         getServer().getMessenger().registerOutgoingPluginChannel(this,HubWire.CHANNEL);
@@ -266,6 +272,7 @@ public final class EloadoaHubPaper extends JavaPlugin implements Listener,Comman
     }
     private void setSpawn(Player p){
         if(!p.hasPermission(ADMIN)){msg(p,"You do not have permission.",RED);return;}
+        if(configBroken){msg(p,"config.yml has a mistake, so the spawn cannot be saved. Fix the file and restart first.",RED);return;}
         Location loc=p.getLocation();
         if(!safeSpawn(loc)){msg(p,"Stand on a safe solid block in the hub above the void threshold.",RED);return;}
         String base="protection.rescue-spawn.";
