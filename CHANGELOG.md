@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 - A malformed Paper `config.yml` is reported and left unchanged instead of being replaced with defaults. The hub keeps running on built-in settings until the file is fixed, and `/ehub setspawn` is refused.
 - An older config still gains new settings. A complete config is no longer rewritten at every start.
 

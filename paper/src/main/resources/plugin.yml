@@ -1,5 +1,5 @@
 name: EloadoaHub
-version: 0.1.0
+version: 0.1.1
 main: dev.eloadoa.hub.paper.EloadoaHubPaper
 api-version: '1.21.11'
 description: Eloadoa Network hub tools, navigation, protection and cosmetics.

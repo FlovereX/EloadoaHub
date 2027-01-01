@@ -1,11 +1,11 @@
-# EloadoaHub v0.1.0
+# EloadoaHub v0.1.1
 
 Hub navigation, player visibility and visual progression for the existing Eloadoa Network. Paper 1.21.11 (Java 21) and Velocity 4.4.1 (Java 25 runtime). No hub schematic, new worlds, network database, or replacement for your existing plugins.
 
 ## Downloads
 
-- [EloadoaHub-Paper-0.1.0.jar](dist/EloadoaHub-Paper-0.1.0.jar) — **Eloadoa Paper backend only**
-- [EloadoaHub-Velocity-0.1.0.jar](dist/EloadoaHub-Velocity-0.1.0.jar) — **Velocity proxy only**
+- [EloadoaHub-Paper-0.1.1.jar](dist/EloadoaHub-Paper-0.1.1.jar) — **Eloadoa Paper backend only**
+- [EloadoaHub-Velocity-0.1.1.jar](dist/EloadoaHub-Velocity-0.1.1.jar) — **Velocity proxy only**
 - [SHA256SUMS](dist/SHA256SUMS)
 
 Do not install either jar on Seven Crowns. Keep EloadoaCore, EloadoaGuilds, BetterRTP, Skript, FancyNpcs, WorldGuard, Multiverse-Core and Multiverse-Inventories. This plugin does not replace or edit them.
