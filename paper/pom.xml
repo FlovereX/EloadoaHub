@@ -14,7 +14,11 @@
       <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId>
         <executions><execution><phase>package</phase><goals><goal>shade</goal></goals></execution></executions>
       </plugin>
-
+      <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
+        <executions><execution><id>plugin-tests</id><phase>test</phase><goals><goal>java</goal></goals>
+          <configuration><mainClass>dev.eloadoa.hub.paper.PluginTest</mainClass><classpathScope>test</classpathScope></configuration>
+        </execution></executions>
+      </plugin>
     </plugins>
   </build>
 </project>

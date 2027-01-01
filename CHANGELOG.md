@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- A malformed Paper `config.yml` is reported and left unchanged instead of being replaced with defaults. The hub keeps running on built-in settings until the file is fixed, and `/ehub setspawn` is refused.
+- An older config still gains new settings. A complete config is no longer rewritten at every start.
+
 ## 0.1.0
 - Hub-only hotbar with six tools, no destructive inventory snapshots or overwrites.
 - Dedicated Paper selector and Velocity status/transfer bridge, with paused Seven Crowns transfer defaults.
